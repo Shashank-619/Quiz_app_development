@@ -32,6 +32,9 @@ class StartScreen extends StatelessWidget {
             //To style the button
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30)
+              )
             ), //foreground color changes the color of the button
             label: Text('Start Quiz'), //{For OutlinedButton.icon}
             icon: Icon(Icons.arrow_right_alt),
