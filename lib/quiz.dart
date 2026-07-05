@@ -18,7 +18,7 @@ class _QuizState extends State<Quiz> {
       activeScreen = 'questions-screen';
     });
   }
-
+  
   //Quiz class or quiz.dart gives the background color of the app and the activeScreen(startScreen{which consists if Flutter Image and buttons })
   @override
   Widget build(BuildContext context) {
