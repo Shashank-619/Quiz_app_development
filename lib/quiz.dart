@@ -11,19 +11,14 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
-  Widget? activeScreen;
-  //Widgets are objects {in fact everything is an object} and objects can be stored in variables
-  @override
-  void initState() {
-    activeScreen = StartScreen(switchScreen);
-    super.initState();
-  }
+  var activeScreen = 'start-screen';
 
   void switchScreen() {
     setState(() {
-      activeScreen = QuestionsScreen();
+      activeScreen = 'questions-screen';
     });
   }
+
   //Quiz class or quiz.dart gives the background color of the app and the activeScreen(startScreen{which consists if Flutter Image and buttons })
   @override
   Widget build(BuildContext context) {
@@ -41,7 +36,7 @@ class _QuizState extends State<Quiz> {
               end: AlignmentGeometry.bottomRight,
             ),
           ),
-          child: activeScreen,
+          child: activeScreen=='start-screen'?StartScreen(switchScreen):QuestionsScreen(),
         ),
       ),
     );
