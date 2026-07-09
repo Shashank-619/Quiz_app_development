@@ -11,6 +11,7 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
+  final List<String> selectedAnswers = [];
   var activeScreen = 'start-screen';
 
   void switchScreen() {
@@ -19,12 +20,21 @@ class _QuizState extends State<Quiz> {
     });
   }
 
+  void chooseAnswer(String answer) {
+    selectedAnswers.add(answer);
+  }
+
   //Quiz class or quiz.dart gives the background color of the app and the activeScreen(startScreen{which consists if Flutter Image and buttons })
   @override
   Widget build(BuildContext context) {
-    Widget screenWidget = StartScreen(switchScreen);
+    Widget screenWidget = StartScreen(
+      switchScreen,
+    ); /*1.this means that switchScreen has not been initialed till now
+    2. screenWidget still points to StartScreen;
+    3. we need to pass a function to StartScreen so that we know that when onPressed in tapped(initiated) then and then only switchScreen will be activated
+    This is known as Lifting Up and function callback {very IMPORTANT}*/
     if (activeScreen == 'questions-screen') {
-      screenWidget = QuestionsScreen();
+      screenWidget = QuestionsScreen(onSelectAnswer: chooseAnswer,);
     }
     return MaterialApp(
       debugShowCheckedModeBanner: false,
