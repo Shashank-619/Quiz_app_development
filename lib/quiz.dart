@@ -36,6 +36,13 @@ class _QuizState extends State<Quiz> {
     }
   }
 
+  void restartQuiz() {
+    setState(() {
+      selectedAnswers = [];
+      activeScreen = 'questions-screen';
+    });
+  }
+
   //Quiz class or quiz.dart gives the background color of the app and the activeScreen(startScreen{which consists if Flutter Image and buttons })
   @override
   Widget build(BuildContext context) {
@@ -49,7 +56,7 @@ class _QuizState extends State<Quiz> {
       screenWidget = QuestionsScreen(onSelectAnswer: chooseAnswer);
     }
     if(activeScreen=='results-screen'){//chooseAnswer is invoked whenever any question is selected so selectedAnswer will become full by that time and ResultsScreen will catch the selectedAnswer
-      screenWidget=ResultsScreen(chosenAnswers: selectedAnswers,);
+      screenWidget=ResultsScreen(chosenAnswers: selectedAnswers, onRestart: restartQuiz,);
     }
     return MaterialApp(
       debugShowCheckedModeBanner: false,

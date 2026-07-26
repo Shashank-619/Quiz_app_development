@@ -42,10 +42,11 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment
               .center, //mainAxis is along the column so MainAxisAlignment.center already centres it
+          crossAxisAlignment: CrossAxisAlignment.stretch,    
           children: [
             Text(
               currentQuestion.text,
-              style: GoogleFonts.workSans(
+              style: GoogleFonts.lato(
                 //the Textstyle is replaved with Google gont GoogleFont.workSans
                 color: Colors.white,
                 fontSize: 20,
