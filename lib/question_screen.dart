@@ -7,8 +7,11 @@ import 'package:quiz_app/models/quiz_questions.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class QuestionsScreen extends StatefulWidget {
-  const QuestionsScreen({super.key,required this.onSelectAnswer});
-  final void Function(String answer) onSelectAnswer;
+  const QuestionsScreen({super.key, required this.onSelectAnswer,});
+  //since the constructor function is in the State class we have assign the void Function onSelectAnswer in here
+  final void Function(String answer)
+  onSelectAnswer; //this is to state up from the quiz class and it will catch chooseAnswer
+  //since this is stateful widget and FUnction onselectAnswer is assigned here
   @override
   State<QuestionsScreen> createState() {
     return _QuestionsScreenState();
@@ -17,7 +20,11 @@ class QuestionsScreen extends StatefulWidget {
 
 class _QuestionsScreenState extends State<QuestionsScreen> {
   var currentQuestionIndex = 0;
-  void answerQuestion() {
+  void answerQuestion(String selectedAnswer) {
+    //extra property provided by dart when we want to access something which is the Stateful class 
+    widget.onSelectAnswer(
+      selectedAnswer,
+    ); //since onSelectAnswer was defines in StatefulWidget, to acquire it in State class "widget." is used
     setState(() {
       currentQuestionIndex++;
     });
@@ -29,7 +36,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
         questions[currentQuestionIndex]; //questions is from questions.dart
     return SizedBox(
       width: double
-          .infinity, //Using only COlumn would make the UI render only a Column, however using SizedBox here we can extend the Screen to a toal width of the entire screen
+          .infinity, //Using only COlumn(Container) would make the UI render only a Column(a small container in this case), however using SizedBox here we can extend the Screen to a toal width of the entire screen
       child: Container(
         margin: EdgeInsets.all(40),
         child: Column(
@@ -39,6 +46,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
             Text(
               currentQuestion.text,
               style: GoogleFonts.workSans(
+                //the Textstyle is replaved with Google gont GoogleFont.workSans
                 color: Colors.white,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -47,7 +55,13 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
             ),
             SizedBox(height: 30),
             ...currentQuestion.getShuffledAnswers().map((answer) {
-              return AnswerButton(answerText: answer, onTap: answerQuestion);
+              return AnswerButton(//AnswerButton is not a button provided by Flutter but a class(Widget) that we have defined
+                answerText: answer,
+                onTap: //Since onTap wants a void function
+                () {
+                  answerQuestion(answer);
+                },
+              );
             }),
           ],
         ),
