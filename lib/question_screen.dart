@@ -14,7 +14,7 @@ class QuestionsScreen extends StatefulWidget {
   //since this is stateful widget and FUnction onselectAnswer is assigned here
   @override
   State<QuestionsScreen> createState() {
-    return _QuestionsScreenState();
+    return _QuestionsScreenState();//using '_' with any method or any variable will make it private{something which can be used in that class particularly only}
   }
 }
 
@@ -55,7 +55,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 30),
-            ...currentQuestion.getShuffledAnswers().map((answer) {
+            ...currentQuestion.getShuffledAnswers().map((answer) {//map always has double parenthesis the entire return statement has to be included inside of the map 
               return AnswerButton(//AnswerButton is not a button provided by Flutter but a class(Widget) that we have defined
                 answerText: answer,
                 onTap: //Since onTap wants a void function
